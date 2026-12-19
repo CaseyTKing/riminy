@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>For you</title>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- A tiny heart as the tab icon, inline so there's no extra file. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-mode="intro">
+
+  <!-- The stage: everything (scenes, the cat) is painted onto hidden
+       canvases and shown here as ASCII by js/core/ascii.js. -->
+  <main id="stage" aria-label="Animated scene">
+    <canvas id="screen" aria-hidden="true"></canvas>
+
+    <!-- Intro call to action (positioned under the name by intro.js). -->
+    <button class="begin" id="begin" type="button">Click anywhere to begin</button>
+  </main>
+
+  <!-- Always visible: sound toggle. -->
+  <button class="chip mute" id="mute" type="button" aria-pressed="false">
+    <span class="mute-glyph" aria-hidden="true">♪</span>
+    <span class="mute-label">sound on</span>
+  </button>
+
+  <!-- Journey navigation (hidden on the intro). -->
+  <nav class="nav" aria-label="Scenes">
+    <button class="chip nav-btn" id="prev" type="button" aria-label="Previous scene">&lt;</button>
+    <div class="progress" id="progress" role="img" aria-label="Scene 1 of 8"></div>
+    <button class="chip nav-btn" id="next" type="button" aria-label="Next scene">&gt;</button>
+  </nav>
+
+  <!-- After the firework finale: the way to the letter. -->
+  <button class="chip read-letter" id="read-letter" type="button" data-show="false" tabindex="-1">Read your letter ♥</button>
+
+  <!-- The final letter, inside an ASCII border that js/main.js draws to fit. -->
+  <section class="letter" id="letter" data-show="false" aria-labelledby="letter-greeting" aria-hidden="true">
+    <div class="letter-card">
+      <pre class="letter-border" aria-hidden="true"></pre>
+      <div class="letter-scroll">
+        <h2 class="letter-greeting" id="letter-greeting" tabindex="-1"></h2>
+        <div class="letter-body"></div>
+        <p class="letter-signoff"></p>
+        <p class="letter-signature"></p>
+        <div class="letter-actions">
+          <button class="letter-btn" id="letter-back" type="button">Back to the fireworks</button>
+          <button class="letter-btn" id="letter-again" type="button">Start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A one-time gentle hint. -->
+  <p class="hint" id="hint" data-show="false" aria-live="polite"></p>
+
+  <!-- For keyboard and screen-reader visitors: the secret, without hunting. -->
+  <button class="visually-hidden-focusable" id="secret" type="button">Open this scene's hidden note</button>
+  <p class="visually-hidden" id="live" aria-live="polite"></p>
+
+  <!-- The love-note popup. -->
+  <dialog class="note" id="note" data-state="closed" aria-labelledby="note-title">
+    <div class="note-card">
+      <p class="note-ornament" aria-hidden="true">~ ♥ ~</p>
+      <h2 class="note-title" id="note-title"></h2>
+      <p class="note-body"></p>
+      <button class="note-close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">This little world needs JavaScript turned on.</p>
+  </noscript>
+</body>
+</html>
